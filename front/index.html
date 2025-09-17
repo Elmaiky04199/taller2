@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión - Colegio Cambridge</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Gestión - Colegio Cambridge</h1>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#areas">Áreas</a></li>
+                <li><a href="#oficinas">Oficinas</a></li>
+                <li><a href="#empleados">Empleados</a></li>
+                <li><a href="#reportes">Reportes</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="section">
+            <h2>Bienvenido al Sistema de Gestión</h2>
+            <p>Seleccione una opción del menú para comenzar</p>
+        </section>
+
+        <section id="areas" class="section hidden">
+            <h2>Gestión de Áreas</h2>
+            <div class="crud-actions">
+                <button id="btnNuevaArea">Nueva Área</button>
+            </div>
+            <div id="areaFormContainer" class="form-container hidden">
+                <h3 id="formAreaTitle">Nueva Área</h3>
+                <form id="areaForm">
+                    <input type="hidden" id="areaId">
+                    <div class="form-group">
+                        <label for="areaNombre">Nombre:</label>
+                        <input type="text" id="areaNombre" required>
+                    </div>
+                    <button type="submit">Guardar</button>
+                    <button type="button" id="cancelAreaForm">Cancelar</button>
+                </form>
+            </div>
+            <table id="tablaAreas">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section id="oficinas" class="section hidden">
+            <h2>Gestión de Oficinas</h2>
+            <div class="crud-actions">
+                <button id="btnNuevaOficina">Nueva Oficina</button>
+            </div>
+            <div id="oficinaFormContainer" class="form-container hidden">
+                <h3 id="formOficinaTitle">Nueva Oficina</h3>
+                <form id="oficinaForm">
+                    <input type="hidden" id="oficinaCodigoOriginal">
+                    <div class="form-group">
+                        <label for="oficinaCodigo">Código:</label>
+                        <input type="text" id="oficinaCodigo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="oficinaArea">Área:</label>
+                        <select id="oficinaArea" required>
+                            <option value="">Seleccione un área</option>
+                        </select>
+                    </div>
+                    <button type="submit">Guardar</button>
+                    <button type="button" id="cancelOficinaForm">Cancelar</button>
+                </form>
+            </div>
+            <table id="tablaOficinas">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Área</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section id="empleados" class="section hidden">
+            <h2>Gestión de Empleados</h2>
+            <div class="crud-actions">
+                <button id="btnNuevoEmpleado">Nuevo Empleado</button>
+            </div>
+            <div id="empleadoFormContainer" class="form-container hidden">
+                <h3 id="formEmpleadoTitle">Nuevo Empleado</h3>
+                <form id="empleadoForm">
+                    <input type="hidden" id="empleadoId">
+                    <div class="form-group">
+                        <label for="empleadoDocumento">Documento:</label>
+                        <input type="text" id="empleadoDocumento" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="empleadoNombre">Nombre:</label>
+                        <input type="text" id="empleadoNombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="empleadoTipo">Tipo:</label>
+                        <select id="empleadoTipo" required>
+                            <option value="">Seleccione un tipo</option>
+                            <option value="profesor">Profesor</option>
+                            <option value="administrativo">Administrativo</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="grupoTipoProfesor" style="display: none;">
+                        <label for="empleadoTipoProfesor">Tipo de Profesor:</label>
+                        <select id="empleadoTipoProfesor">
+                            <option value="">Seleccione un tipo</option>
+                            <option value="Planta">Planta</option>
+                            <option value="Contratista">Contratista</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="empleadoArea">Área:</label>
+                        <select id="empleadoArea" required>
+                            <option value="">Seleccione un área</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="empleadoOficina">Oficina:</label>
+                        <select id="empleadoOficina">
+                            <option value="">Seleccione una oficina</option>
+                        </select>
+                    </div>
+                    <button type="submit">Guardar</button>
+                    <button type="button" id="cancelEmpleadoForm">Cancelar</button>
+                </form>
+            </div>
+            <table id="tablaEmpleados">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Documento</th>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Tipo Profesor</th>
+                        <th>Área</th>
+                        <th>Oficina</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section id="reportes" class="section hidden">
+            <h2>Reporte de Áreas y Empleados</h2>
+            <table id="tablaReporte">
+                <thead>
+                    <tr>
+                        <th>Área</th>
+                        <th>Cantidad de Empleados</th>
+                        <th>Empleados</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>Proyecto de Tecnologías Web - Grupo 1</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
